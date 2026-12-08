@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "At size $n$, independently choose arbitrary multiplicities of the labelled parts",
+      "id": "signed-objects",
+      "lean_fragment": "def kimStantonPartitions (n aShift cShift : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&= \\frac{(A-C)z}{(1-C)(1-Cq)}F(Aq,Cq^2)",
+      "id": "simultaneous-first",
+      "lean_fragment": "kimStantonPairs simultaneous (mul (subtract A C) (mul geom (F n 1 2)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&=\\frac{Az}{1-C}F(Aq,Cq)-\\frac{C(1-Aq)z}{(1-C)(1-Cq)}F(Aq^2,Cq^2)",
+      "id": "simultaneous-second",
+      "lean_fragment": "subtract (mul A (mul geomC (F n 1 1))) (mul C (mul markAq (mul geom (F n 2 2))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&=-\\frac{C(1-A)z}{(1-C)(1-Cq)}F(Aq,Cq^2)",
+      "id": "c-only",
+      "lean_fragment": "(neg (mul C (mul markA (mul geom (F n 1 2)))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Identify the coefficients of both fractions with those of",
+      "id": "both-fractions",
+      "lean_fragment": "∀ n depth : ℕ, n ≤ depth →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e0fb4e10a3e3038d0f4b58b588645f1b18145005",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for exponent-preserving sign-reversing involutions for all three shifts, together with the coefficient identities at all sufficient depths for the type R_I and Stieltjes fractions.",
+      "credit": "Jang Soo Kim and Dennis Stanton posed Problem 8.5. Zixuan He supplied the full signed construction in 2026. Mireille Bousquet–Mélou and Xavier Gérard Viennot supplied the earlier polyomino specialization.",
+      "motivation": "Problem 8.5 asks why two differently weighted path expansions agree in every degree. The common signed partition class explains how both sets of fraction weights arise.",
+      "statement": "Find a combinatorial proof of Theorem 5.12, the following identity of type-$R_I$ and Stieltjes continued fractions.\n$$\n\\cfrac{1}{1-b_0z-\\cfrac{a_1z}{1-b_1z-\\cfrac{a_2z}{1-b_2z-\\cdots}}}\n=\n\\cfrac{1}{1-\\cfrac{\\lambda_1z}{1-\\cfrac{\\lambda_2z}{1-\\cdots}}}.\n$$\nThe weights are as follows.\n$$\n\\begin{aligned}\nd_i&=1-cq^i, & b_i&=\\frac{aq^i}{d_i} &(i\\geq 0),\\\\\na_i&=\\frac{(aq^i-1)cq^{i-1}}{d_{i-1}d_i} &&(i\\geq 1),\\\\\n\\lambda_{2i}&=\\frac{(aq^i-1)cq^{2i-1}}{d_{2i-1}d_{2i}} &&(i\\geq 1),\\\\\n\\lambda_{2i+1}&=\\frac{(a-cq^i)q^i}{d_{2i}d_{2i+1}} &&(i\\geq 0).\n\\end{aligned}\n$$\n\nThe Lean target verifies the signed enumeration of Zixuan He. At size $n$, independently choose arbitrary multiplicities of the labelled parts $q^j$ for $1\\le j\\le n$ and $Cq^j$ for $0\\le j<n$, and optional markers of weight $-Aq^j$ for $0\\le j<n$. Write their series as\n$$\nF(A,C)=\\sum_{n\\ge0}\\frac{(A;q)_n}{(q;q)_n(C;q)_n}\\,z^n,\n\\qquad (U;q)_n=\\prod_{j=0}^{n-1}(1-Uq^j).\n$$\nFor each positive size, provide a sign-reversing involution preserving the exponents of $A,C,q$ on the signed difference of each pair of classes in the following three shift relations. Each factor $1/(1-M)$ represents free multiplicity of a labelled part of weight $M$, and each factor $1-M$ represents an optional marker of weight $-M$.\n$$\n\\begin{aligned}\nF(Aq,Cq)-F(A,C)\n &= \\frac{(A-C)z}{(1-C)(1-Cq)}F(Aq,Cq^2),\\\\\nF(Aq,Cq)-F(A,C)\n &=\\frac{Az}{1-C}F(Aq,Cq)-\\frac{C(1-Aq)z}{(1-C)(1-Cq)}F(Aq^2,Cq^2),\\\\\nF(A,Cq)-F(A,C)\n &=-\\frac{C(1-A)z}{(1-C)(1-Cq)}F(Aq,Cq^2).\n\\end{aligned}\n$$\nIdentify the coefficients of both fractions with those of $F(aq,cq)/F(a,c)$. For every $n\\ge0$ the target checks degree $n$ at any truncation depth at least $n$, with terminal tail $1$. The cancellation maps verify the combinatorial construction for all independent parameters.",
+      "title": "Kim–Stanton Problem 8.5 on a combinatorial proof of the q-Lommel continued fraction identity"
+    },
+    "zh": {
+      "contribution": "目标要求为三条移位关系给出保指数的反号对合，并核验两种连分式在所有足够深的截断下逐次等于共同的级数比。",
+      "credit": "Jang Soo Kim 和 Dennis Stanton 提出问题 8.5。Zixuan He 于 2026 年给出了完整的有符号构造。Mireille Bousquet–Mélou 和 Xavier Gérard Viennot 给出了更早的多连方特化结果。",
+      "motivation": "问题 8.5 要求解释两类不同带权路径展开为何逐次相等。共同的有符号分拆类给出两边连分式权重的组合来源。",
+      "statement": "给出定理 5.12 的组合证明。该定理断言下列 $R_I$ 型连分式与 Stieltjes 连分式相等。\n$$\n\\cfrac{1}{1-b_0z-\\cfrac{a_1z}{1-b_1z-\\cfrac{a_2z}{1-b_2z-\\cdots}}}\n=\n\\cfrac{1}{1-\\cfrac{\\lambda_1z}{1-\\cfrac{\\lambda_2z}{1-\\cdots}}}.\n$$\n各层权重如下。\n$$\n\\begin{aligned}\nd_i&=1-cq^i, & b_i&=\\frac{aq^i}{d_i} &(i\\geq 0),\\\\\na_i&=\\frac{(aq^i-1)cq^{i-1}}{d_{i-1}d_i} &&(i\\geq 1),\\\\\n\\lambda_{2i}&=\\frac{(aq^i-1)cq^{2i-1}}{d_{2i-1}d_{2i}} &&(i\\geq 1),\\\\\n\\lambda_{2i+1}&=\\frac{(a-cq^i)q^i}{d_{2i}d_{2i+1}} &&(i\\geq 0).\n\\end{aligned}\n$$\n\nLean 目标验证 Zixuan He 的带符号计数。对大小 $n$，独立选择各带标签部件的重数，其中 $q^j$ 的下标为 $1\\le j\\le n$，$Cq^j$ 的下标为 $0\\le j<n$。对每个 $0\\le j<n$，还可选取一个权重为 $-Aq^j$ 的标记。记其生成级数为\n$$\nF(A,C)=\\sum_{n\\ge0}\\frac{(A;q)_n}{(q;q)_n(C;q)_n}\\,z^n,\n\\qquad (U;q)_n=\\prod_{j=0}^{n-1}(1-Uq^j).\n$$\n对每个正整数大小，在以下三条移位关系的左右对象类所成的有符号差上，分别给出保持 $A,C,q$ 指数的反号对合。因子 $1/(1-M)$ 表示可取任意重数的权重为 $M$ 的部件，因子 $1-M$ 表示可选的权重为 $-M$ 的标记。\n$$\n\\begin{aligned}\nF(Aq,Cq)-F(A,C)\n &= \\frac{(A-C)z}{(1-C)(1-Cq)}F(Aq,Cq^2),\\\\\nF(Aq,Cq)-F(A,C)\n &=\\frac{Az}{1-C}F(Aq,Cq)-\\frac{C(1-Aq)z}{(1-C)(1-Cq)}F(Aq^2,Cq^2),\\\\\nF(A,Cq)-F(A,C)\n &=-\\frac{C(1-A)z}{(1-C)(1-Cq)}F(Aq,Cq^2).\n\\end{aligned}\n$$\n证明两个连分式的系数都等于 $F(aq,cq)/F(a,c)$ 的对应系数。对每个 $n\\ge0$，目标检查任意深度至少为 $n$、末尾取 $1$ 的截断在 $n$ 次项上的值。反号对合验证独立参数下的组合构造。",
+      "title": "Kim–Stanton 问题 8.5：q-Lommel 连分式等式的组合证明"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-011552-C97E-KimStanton85CombinatorialContinuedFractionProof",
+  "review_scope": {
+    "boundary_cases": "The first positive size leaves an empty reduced partition and retains all external factors. The three shift equations have vanishing degree-zero differences. The fractions and the series ratio have constant term one, including depth zero.",
+    "correspondence": {
+      "conclusion": "At each positive size the three signed differences have total involutions preserving all exponents and reversing the sign. Both continued fractions agree with the ratio of the simultaneous shift of F to the unshifted F in every degree at every sufficient depth.",
+      "correspondence": "The three signed cancellations realize the contiguous differences. The second gives the type R_I first-return recurrence, and the first and third alternate to give the Stieltjes recurrence. The root of both recurrences is F(aq,cq)/F(a,c).",
+      "definitions": "The manuscript uses the three labelled cancellation relations in He, equations (4)–(6). The Lean part multiplicities, optional negative markers and positive or negative tags encode those classes before any cancellation. Indexed arch weights use the down-step height, which is one more than the recursion floor.",
+      "hypotheses": "The three parameters are independent indeterminates in the fraction field of the integer polynomial ring. The coefficients are formal in z, and each denominator factor in the rational weights is nonzero for these generic parameters.",
+      "reviewer": "site-review-JVxdvHS-MWABcx4q-ltWurlN3G5WlBJTEhndqvXNa80",
+      "scope": "The two entire generic continued fractions in Theorem 5.12 are covered. The signed encoding follows He's version 1.0. Kim and Stanton's analytic theorem and the earlier Bousquet–Mélou–Viennot specialization supply the source and precedent.",
+      "source_statement": "Kim and Stanton, Problem 8.5, arXiv:2105.10096v3 page 23 and SLC 87B.8 page 24, asks for a combinatorial proof of Theorem 5.12, printed on pages 14 and 15 respectively."
+    },
+    "dependencies": "The Lean target uses Mathlib polynomial and power-series definitions. The written correspondence uses He, Theorem 1 and sections 2–6, with the original coefficients from Kim and Stanton, Theorem 5.12.",
+    "domains": "The signed objects use natural multiplicities, Boolean marker selections, and three natural exponents. The fraction coefficients lie in the fraction field of multivariate polynomials in three indeterminates over the integers.",
+    "nonvacuity": "An empty size-zero object has weight one. A sign flip forbids fixed points, and the free parts have positive C- or q-degree, so each exponent fibre is finite. The fraction identity already has the generic first coefficient (a-c)/((1-c)(1-cq)).",
+    "preparer": "site-publication-e0fb4e10a3e3038d0f4b58b588645f1b18145005",
+    "reviewer": "site-review-JVxdvHS-MWABcx4q-ltWurlN3G5WlBJTEhndqvXNa80",
+    "source_sha256": "fb4023eddd92cd6ddf1d08da70827cbd10601d0f3f3cb41c03448ab99fe9e63d",
+    "target_digest": "31b8bdac7acc68d3e10f99ed220a97a381818c92838b2673eb8c40b8a6b0e158"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jang Soo Kim",
+      "Dennis Stanton"
+    ],
+    "locator": "arXiv:2105.10096v3, Problem 8.5 (p. 23), Theorem 5.12 (p. 14). Sém. Lothar. Combin. 87B.8 (2023), Problem 8.5 (p. 24), Theorem 5.12 (p. 15).",
+    "path": "README.md",
+    "prior_credit": "Kim and Stanton establish the fraction identity from Heine’s and q-Nörlund’s expansions. Zixuan He gives a full signed combinatorial proof in Theorem 1 and §§2–6 of his 2026 preprint. Bousquet–Mélou and Viennot had previously obtained the parallelogram-polyomino generating function in the q-Bessel specialization.",
+    "revision": "e0fb4e10a3e3038d0f4b58b588645f1b18145005",
+    "sha256": "fb4023eddd92cd6ddf1d08da70827cbd10601d0f3f3cb41c03448ab99fe9e63d"
+  },
+  "source_digest": "fb4023eddd92cd6ddf1d08da70827cbd10601d0f3f3cb41c03448ab99fe9e63d",
+  "sources": {
+    "README.md": {
+      "sha256": "fb4023eddd92cd6ddf1d08da70827cbd10601d0f3f3cb41c03448ab99fe9e63d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.Int.Basic\nimport Mathlib.Algebra.MvPolynomial.NoZeroDivisors\nimport Mathlib.RingTheory.PowerSeries.Inverse\n\nopen scoped BigOperators\n\n/-- The exponents of the independent weights A, C and q. -/\nabbrev KimStantonMonomial := Fin 3 → ℕ\n\n/-- A labelled class whose objects have a monomial and a sign. -/\nstructure KimStantonSignedClass where\n  Object : Type\n  exponents : Object → KimStantonMonomial\n  negative : Object → Bool\n\ndef kimStantonQ (k : ℕ) : KimStantonMonomial := ![0, 0, k]\ndef kimStantonA (k : ℕ) : KimStantonMonomial := ![1, 0, k]\ndef kimStantonC (k : ℕ) : KimStantonMonomial := ![0, 1, k]\n\ndef kimStantonPart (w : KimStantonMonomial) : KimStantonSignedClass :=\n  ⟨ℕ, fun copies i => copies * w i, fun _ => false⟩\n\ndef kimStantonMarker (w : KimStantonMonomial) : KimStantonSignedClass :=\n  ⟨Bool, fun marked => if marked then w else 0, id⟩\n\ndef kimStantonSingleton (w : KimStantonMonomial) : KimStantonSignedClass :=\n  ⟨Unit, fun _ => w, fun _ => false⟩\n\ndef kimStantonMultiply (X Y : KimStantonSignedClass) : KimStantonSignedClass :=\n  ⟨X.Object × Y.Object,\n    fun p => X.exponents p.1 + Y.exponents p.2,\n    fun p => xor (X.negative p.1) (Y.negative p.2)⟩\n\ndef kimStantonAdd (X Y : KimStantonSignedClass) : KimStantonSignedClass :=\n  ⟨X.Object ⊕ Y.Object, Sum.elim X.exponents Y.exponents, Sum.elim X.negative Y.negative⟩\n\ndef kimStantonNegate (X : KimStantonSignedClass) : KimStantonSignedClass :=\n  ⟨X.Object, X.exponents, fun o => !(X.negative o)⟩\n\n/-- Labelled partitions in the coefficient of z^n of F(A*q^aShift,C*q^cShift).\nThe first two coordinates store multiplicities and the third stores optional markers. -/\ndef kimStantonPartitions (n aShift cShift : ℕ) : KimStantonSignedClass :=\n  ⟨(Fin n → ℕ) × (Fin n → ℕ) × (Fin n → Bool),\n    fun o => ∑ j : Fin n,\n      ((o.1 j • kimStantonQ (j.val + 1)) +\n        (o.2.1 j • kimStantonC (j.val + cShift)) +\n        (if o.2.2 j then kimStantonA (j.val + aShift) else 0)),\n    fun o => (Finset.univ.filter (fun j : Fin n => o.2.2 j = true)).card % 2 == 1⟩\n\n/-- An actual pairing on the signed difference of two labelled classes. -/\ndef kimStantonPairs (X Y : KimStantonSignedClass) : Prop :=\n  let difference := kimStantonAdd X (kimStantonNegate Y)\n  ∃ partner : difference.Object → difference.Object,\n    Function.Involutive partner ∧\n    ∀ o, difference.exponents (partner o) = difference.exponents o ∧\n      difference.negative (partner o) = !(difference.negative o)\n\n/-- He, §§3–4, equations (4)–(6), with z-degree n+1 on both sides.\nThe factors of z on the right account for the size change from n+1 to n. -/\ndef kimStantonSignedShifts (n : ℕ) : Prop :=\n  let F := kimStantonPartitions\n  let geomC := kimStantonPart (kimStantonC 0)\n  let geomCq := kimStantonPart (kimStantonC 1)\n  let markA := kimStantonMarker (kimStantonA 0)\n  let markAq := kimStantonMarker (kimStantonA 1)\n  let A := kimStantonSingleton (kimStantonA 0)\n  let C := kimStantonSingleton (kimStantonC 0)\n  let add := kimStantonAdd\n  let mul := kimStantonMultiply\n  let neg := kimStantonNegate\n  let subtract := fun X Y => add X (neg Y)\n  let geom := mul geomC geomCq\n  let simultaneous := subtract (F (n + 1) 1 1) (F (n + 1) 0 0)\n  kimStantonPairs simultaneous (mul (subtract A C) (mul geom (F n 1 2))) ∧\n  kimStantonPairs simultaneous\n    (subtract (mul A (mul geomC (F n 1 1))) (mul C (mul markAq (mul geom (F n 2 2))))) ∧\n  kimStantonPairs (subtract (F (n + 1) 0 1) (F (n + 1) 0 0))\n    (neg (mul C (mul markA (mul geom (F n 1 2)))))\n\nabbrev KimStantonField := FractionRing (MvPolynomial (Fin 3) ℤ)\n\nnoncomputable def kimStantonVariable (i : Fin 3) : KimStantonField :=\n  algebraMap (MvPolynomial (Fin 3) ℤ) KimStantonField (MvPolynomial.X i)\n\nnoncomputable def kimStantonSeries (A C q : KimStantonField) : PowerSeries KimStantonField :=\n  let shifted := fun (u : KimStantonField) (n : ℕ) =>\n    (Finset.range n).prod fun j => 1 - u * q ^ j\n  PowerSeries.mk fun n => shifted A n / (shifted q n * shifted C n)\n\n/-- A finite tail with terminal tail 1. At the root, depth n suffices through degree n. -/\nnoncomputable def kimStantonTruncation (level arch : ℕ → KimStantonField) :\n    ℕ → ℕ → PowerSeries KimStantonField\n  | 0, _ => 1\n  | depth + 1, i =>\n    (1 - PowerSeries.C (level i) * PowerSeries.X -\n      PowerSeries.C (arch i) * PowerSeries.X * kimStantonTruncation level arch depth (i + 1))⁻¹\n\n/-- Problem 8.5, using the signed combinatorial proof in He (2026), §§2–6.\nThe witnesses are the three weight-preserving sign-reversing matchings.\nThe coefficient checks link their common series to both fractions in Theorem 5.12. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  let a := kimStantonVariable 0\n  let c := kimStantonVariable 1\n  let q := kimStantonVariable 2\n  let d := fun i : ℕ => 1 - c * q ^ i\n  let level := fun i : ℕ => a * q ^ i / d i\n  -- The arch indexed by i has its down step from height i+1.\n  let archT := fun i : ℕ => (a * q ^ (i + 1) - 1) * c * q ^ i / (d i * d (i + 1))\n  let archS := fun i : ℕ =>\n    if i % 2 = 0 then\n      (a - c * q ^ (i / 2)) * q ^ (i / 2) / (d i * d (i + 1))\n    else\n      (a * q ^ ((i + 1) / 2) - 1) * c * q ^ i / (d i * d (i + 1))\n  let common := kimStantonSeries (a * q) (c * q) q * (kimStantonSeries a c q)⁻¹\n  (∀ n, kimStantonSignedShifts n) ∧\n  ∀ n depth : ℕ, n ≤ depth →\n    PowerSeries.coeff n (kimStantonTruncation level archT depth 0) = PowerSeries.coeff n common ∧\n    PowerSeries.coeff n (kimStantonTruncation (fun _ => 0) archS depth 0) = PowerSeries.coeff n common\n",
+    "state": "preparing",
+    "target_digest": "31b8bdac7acc68d3e10f99ed220a97a381818c92838b2673eb8c40b8a6b0e158"
+  },
+  "target_id": "proposition"
+}
