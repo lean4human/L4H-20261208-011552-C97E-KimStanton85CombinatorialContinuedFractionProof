@@ -24,6 +24,30 @@
           "value": "该构造用共同的带符号对象解释两类尾部的比值，从而说明两种带权路径展开为何在每个次数上相同。"
         }
       },
+      "review": {
+        "boundary_cases": "The first positive size leaves an empty reduced partition and retains all external factors. The three shift equations have vanishing degree-zero differences. The fractions and the series ratio have constant term one, including depth zero.",
+        "correspondence": {
+          "conclusion": "At each positive size the three signed differences have total involutions preserving all exponents and reversing the sign. Both continued fractions agree with the ratio of the simultaneous shift of F to the unshifted F in every degree at every sufficient depth.",
+          "correspondence": "The three signed cancellations realize the contiguous differences. The second gives the type R_I first-return recurrence, and the first and third alternate to give the Stieltjes recurrence. The root of both recurrences is F(aq,cq)/F(a,c).",
+          "definitions": "The manuscript uses the three labelled cancellation relations in He, equations (4)–(6). The Lean part multiplicities, optional negative markers and positive or negative tags encode those classes before any cancellation. Indexed arch weights use the down-step height, which is one more than the recursion floor.",
+          "hypotheses": "The three parameters are independent indeterminates in the fraction field of the integer polynomial ring. The coefficients are formal in z, and each denominator factor in the rational weights is nonzero for these generic parameters.",
+          "reviewer": "site-review-JVxdvHS-MWABcx4q-ltWurlN3G5WlBJTEhndqvXNa80",
+          "scope": "The two entire generic continued fractions in Theorem 5.12 are covered. The signed encoding follows He's version 1.0. Kim and Stanton's analytic theorem and the earlier Bousquet–Mélou–Viennot specialization supply the source and precedent.",
+          "source_statement": "Kim and Stanton, Problem 8.5, arXiv:2105.10096v3 page 23 and SLC 87B.8 page 24, asks for a combinatorial proof of Theorem 5.12, printed on pages 14 and 15 respectively."
+        },
+        "dependencies": "The Lean target uses Mathlib polynomial and power-series definitions. The written correspondence uses He, Theorem 1 and sections 2–6, with the original coefficients from Kim and Stanton, Theorem 5.12.",
+        "domains": "The signed objects use natural multiplicities, Boolean marker selections, and three natural exponents. The fraction coefficients lie in the fraction field of multivariate polynomials in three indeterminates over the integers.",
+        "evidence": {
+          "audit_sha256": "0b0f03f136e7c75d995fa6815d340e664fe3a5ebf9c68dbc973ae500826a1f42",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e86b17821bbb9b0f25089e15071c3c795108c631a4c6b62a8527119ece920fb6"
+        },
+        "nonvacuity": "An empty size-zero object has weight one. A sign flip forbids fixed points, and the free parts have positive C- or q-degree, so each exponent fibre is finite. The fraction identity already has the generic first coefficient (a-c)/((1-c)(1-cq)).",
+        "preparer": "site-publication-e0fb4e10a3e3038d0f4b58b588645f1b18145005",
+        "reviewer": "site-review-JVxdvHS-MWABcx4q-ltWurlN3G5WlBJTEhndqvXNa80",
+        "source_sha256": "fb4023eddd92cd6ddf1d08da70827cbd10601d0f3f3cb41c03448ab99fe9e63d",
+        "target_digest": "31b8bdac7acc68d3e10f99ed220a97a381818c92838b2673eb8c40b8a6b0e158"
+      },
       "source": {
         "authors": [
           "Jang Soo Kim",
@@ -35,7 +59,7 @@
         "revision": "e0fb4e10a3e3038d0f4b58b588645f1b18145005",
         "sha256": "fb4023eddd92cd6ddf1d08da70827cbd10601d0f3f3cb41c03448ab99fe9e63d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "31b8bdac7acc68d3e10f99ed220a97a381818c92838b2673eb8c40b8a6b0e158"
     }
   }

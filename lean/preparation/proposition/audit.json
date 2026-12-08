@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At size zero all three function domains are empty and there is one choice with zero exponents and positive sign.",
+      "clause": "signed-objects",
+      "conclusion": "The three families have signed series coefficient (A;q)_n/((q;q)_n(C;q)_n), as each multiplicity sums geometrically and each marker contributes one minus its monomial.",
+      "definitions": "The first Fin n function uses powers q^(j+1), the second uses C q^(j+cShift), and the Boolean function optionally contributes A q^(j+aShift). Parity tracks the sign.",
+      "dependencies": "The signed class, exponent vector, parity and tagged sum and product are defined in the frozen Lean file. He section 2 gives the signed coefficient interpretation.",
+      "hypotheses": "The exponents of A, C and q are separately tracked as naturals. Geometry uses parts with strictly positive C- or q-degree.",
+      "nonvacuity": "For a fixed exponent triple, every ordinary multiplicity is bounded by q-degree and every C-part multiplicity by C-degree. The marker choices are finite.",
+      "quantifiers": "Every size has independent labelled choices in the three index families, and the positive-size witness is required uniformly across all sizes.",
+      "scope_and_credit": "This is the full common labelled partition class of He section 2, with independent shifts and signs for the three source recurrences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=0 the reduction goes from original size one to an empty internal partition with both external C-parts still present.",
+      "clause": "simultaneous-first",
+      "conclusion": "A total sign-reversing involution preserves each monomial on the difference of these classes, realizing equation (4) of the signed proof.",
+      "definitions": "The two left tags subtract the unshifted class from the simultaneously shifted class. The right tags attach A or negative C and two independent geometric C-parts at indices zero and one.",
+      "dependencies": "He section 3 cancels the unmarked and doubly marked endpoint choices and removes the Q-part by matching its free multiplicity to the optional negative Q-marker.",
+      "hypotheses": "The optional endpoint markers have signed monomial weights at index zero or n+1. The original parameter exponents remain independent.",
+      "nonvacuity": "One must pair all objects in the tagged difference, including objects sharing a monomial across distinct tags. The sign reversal eliminates fixed points.",
+      "quantifiers": "For every natural n the original left classes have size n+1, the reduced class has size n, and the involution acts on every object of their signed difference.",
+      "scope_and_credit": "This is He's first simultaneous shift, retained uniformly for all sizes. It gives the odd-numbered Stieltjes numerator in the tail recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the Aq-marker in the negative summand is the attached endpoint A-marker. Both reduced partitions are empty.",
+      "clause": "simultaneous-second",
+      "conclusion": "The second involution preserves all three exponents and flips sign, realizing the complete two-summand equation (5).",
+      "definitions": "The positive summand adjoins A and a geometric C-part. The negative summand adjoins C, an optional negative Aq-marker, and geometric C- and Cq-parts.",
+      "dependencies": "The cancellation is He section 4, and substitution A=aq^i and C=cq^i yields equation (7) from the resulting simultaneous shift.",
+      "hypotheses": "The common auxiliary class uses ordinary parts through q^(n+1) and separately labelled C-parts through Cq^(n+1), allowing both independent endpoint removals.",
+      "nonvacuity": "For each fixed Q-marker status the two endpoint selections of monomial ACQ come with opposite signs. The remaining two choices retain their own signed factors.",
+      "quantifiers": "At every size n+1 the claim acts on every object of the left-minus-right signed difference. Both reduced partition sizes are n.",
+      "scope_and_credit": "The two distinct signed summands give the level and arch terms for the type R_I expansion at every floor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 only the two free C-parts, external C and optional A-marker survive on the reduced side.",
+      "clause": "c-only",
+      "conclusion": "The involution preserves each exponent and reverses the sign, which realizes the C-only relation (6).",
+      "definitions": "The positive left class shifts C alone and the negative class is unshifted. The negative right class has C, an optional negative A-marker, and both geometric C-parts.",
+      "dependencies": "He section 4 supplies the endpoint and free-part cancellations, and section 5 applies this shift at each odd floor of the Stieltjes expansion.",
+      "hypotheses": "The C endpoint markers are independent of the complete A-marker family. The left shifts leave the A exponents unchanged.",
+      "nonvacuity": "After the two unmarked endpoint choices cancel, the remaining endpoint weights are negative C and positive CQ. Each still has a finite coefficient fibre.",
+      "quantifiers": "The third involution covers every object in the signed difference at every size n+1 and leaves a reduced class of size n.",
+      "scope_and_credit": "This is He equation (6), responsible for the even-numbered Stieltjes numerator and needed to retain both parities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Depth zero has terminal series one. Each level multiplies the propagated tail difference by z, so agreement with a terminal tail through degree zero reaches degree n after n levels.",
+      "clause": "both-fractions",
+      "conclusion": "The two root truncations have the coefficient of the common ratio in every admissible degree and depth, giving the coefficientwise identity of Theorem 5.12.",
+      "definitions": "Floor i uses b_i and a_(i+1) on the type R_I side. On the Stieltjes side level weights vanish and the arch at floor i has lambda_(i+1). The common term is the shifted F times the inverse of F.",
+      "dependencies": "He sections 5–6 give the first-return and stabilization arguments. The Lean target uses formal power series and the inverse with unit constant coefficient.",
+      "hypotheses": "The field has algebraically independent a, c and q. The denominator factors in the weights are nonzero polynomials, and every power series inverted at a floor has constant term one.",
+      "nonvacuity": "Both expansions have a genuine initial arch coefficient, and the sum b_0+a_1 equals lambda_1=(a-c)/((1-c)(1-cq)). Generic coefficients retain independent a, c and q.",
+      "quantifiers": "All natural degrees are covered at every truncation depth at least the degree. The floor recurrence uses arbitrary natural indices in both fractions.",
+      "scope_and_credit": "The formula for the root quotient follows the actual analytic expansions and He equation (9). The preceding sentence in Kim and Stanton reverses the quotient, while Theorem 5.12 prints the correct two fraction expressions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e86b17821bbb9b0f25089e15071c3c795108c631a4c6b62a8527119ece920fb6",
+  "repository": "lean4human/L4H-20261208-011552-C97E-KimStanton85CombinatorialContinuedFractionProof",
+  "reviewer_operation": "site-review-JVxdvHS-MWABcx4q-ltWurlN3G5WlBJTEhndqvXNa80",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English and Chinese statements both ask for the full combinatorial proof of Theorem 5.12. The clauses cover the generic labelled class and the three positive-size cancellations in He, equations (4)–(6), and link both exact fraction weight sequences to the common quotient. The second shift supplies the type R_I recursion and the first and third supply the alternating Stieltjes recursion. Terminal tail one and a factor of z at each preceding floor bound the truncation error in every degree. At size zero the class has one element and the shift equations reduce to zero difference. The treatment includes the root and every coefficient with all three parameters independent.",
+  "source_digest": "fb4023eddd92cd6ddf1d08da70827cbd10601d0f3f3cb41c03448ab99fe9e63d",
+  "target_id": "proposition"
+}
