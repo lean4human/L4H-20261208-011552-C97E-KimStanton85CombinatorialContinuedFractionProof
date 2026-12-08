@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-011552-C97E-KimStanton85CombinatorialContinuedFractionProof",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Find a combinatorial proof of Theorem 5.12, the following identity of type-$R_I$ and Stieltjes continued fractions.\n$$\n\\cfrac{1}{1-b_0z-\\cfrac{a_1z}{1-b_1z-\\cfrac{a_2z}{1-b_2z-\\cdots}}}\n=\n\\cfrac{1}{1-\\cfrac{\\lambda_1z}{1-\\cfrac{\\lambda_2z}{1-\\cdots}}}.\n$$\nThe weights are as follows.\n$$\n\\begin{aligned}\nd_i&=1-cq^i, & b_i&=\\frac{aq^i}{d_i} &(i\\geq 0),\\\\\na_i&=\\frac{(aq^i-1)cq^{i-1}}{d_{i-1}d_i} &&(i\\geq 1),\\\\\n\\lambda_{2i}&=\\frac{(aq^i-1)cq^{2i-1}}{d_{2i-1}d_{2i}} &&(i\\geq 1),\\\\\n\\lambda_{2i+1}&=\\frac{(a-cq^i)q^i}{d_{2i}d_{2i+1}} &&(i\\geq 0).\n\\end{aligned}\n$$\n\nThe Lean target verifies the signed enumeration of Zixuan He. At size $n$, independently choose arbitrary multiplicities of the labelled parts $q^j$ for $1\\le j\\le n$ and $Cq^j$ for $0\\le j<n$, and optional markers of weight $-Aq^j$ for $0\\le j<n$. Write their series as\n$$\nF(A,C)=\\sum_{n\\ge0}\\frac{(A;q)_n}{(q;q)_n(C;q)_n}\\,z^n,\n\\qquad (U;q)_n=\\prod_{j=0}^{n-1}(1-Uq^j).\n$$\nFor each positive size, provide a sign-reversing involution preserving the exponents of $A,C,q$ on the signed difference of each pair of classes in the following three shift relations. Each factor $1/(1-M)$ represents free multiplicity of a labelled part of weight $M$, and each factor $1-M$ represents an optional marker of weight $-M$.\n$$\n\\begin{aligned}\nF(Aq,Cq)-F(A,C)\n &= \\frac{(A-C)z}{(1-C)(1-Cq)}F(Aq,Cq^2),\\\\\nF(Aq,Cq)-F(A,C)\n &=\\frac{Az}{1-C}F(Aq,Cq)-\\frac{C(1-Aq)z}{(1-C)(1-Cq)}F(Aq^2,Cq^2),\\\\\nF(A,Cq)-F(A,C)\n &=-\\frac{C(1-A)z}{(1-C)(1-Cq)}F(Aq,Cq^2).\n\\end{aligned}\n$$\nIdentify the coefficients of both fractions with those of $F(aq,cq)/F(a,c)$. For every $n\\ge0$ the target checks degree $n$ at any truncation depth at least $n$, with terminal tail $1$. The cancellation maps verify the combinatorial construction for all independent parameters.",
+          "title": "Kim–Stanton Problem 8.5 on a combinatorial proof of the q-Lommel continued fraction identity",
+          "value": "The construction explains why two differently weighted path expansions agree in every degree, using the same signed objects for the two families of tail ratios."
+        },
+        "zh": {
+          "statement": "给出定理 5.12 的组合证明。该定理断言下列 $R_I$ 型连分式与 Stieltjes 连分式相等。\n$$\n\\cfrac{1}{1-b_0z-\\cfrac{a_1z}{1-b_1z-\\cfrac{a_2z}{1-b_2z-\\cdots}}}\n=\n\\cfrac{1}{1-\\cfrac{\\lambda_1z}{1-\\cfrac{\\lambda_2z}{1-\\cdots}}}.\n$$\n各层权重如下。\n$$\n\\begin{aligned}\nd_i&=1-cq^i, & b_i&=\\frac{aq^i}{d_i} &(i\\geq 0),\\\\\na_i&=\\frac{(aq^i-1)cq^{i-1}}{d_{i-1}d_i} &&(i\\geq 1),\\\\\n\\lambda_{2i}&=\\frac{(aq^i-1)cq^{2i-1}}{d_{2i-1}d_{2i}} &&(i\\geq 1),\\\\\n\\lambda_{2i+1}&=\\frac{(a-cq^i)q^i}{d_{2i}d_{2i+1}} &&(i\\geq 0).\n\\end{aligned}\n$$\n\nLean 目标验证 Zixuan He 的带符号计数。对大小 $n$，独立选择各带标签部件的重数，其中 $q^j$ 的下标为 $1\\le j\\le n$，$Cq^j$ 的下标为 $0\\le j<n$。对每个 $0\\le j<n$，还可选取一个权重为 $-Aq^j$ 的标记。记其生成级数为\n$$\nF(A,C)=\\sum_{n\\ge0}\\frac{(A;q)_n}{(q;q)_n(C;q)_n}\\,z^n,\n\\qquad (U;q)_n=\\prod_{j=0}^{n-1}(1-Uq^j).\n$$\n对每个正整数大小，在以下三条移位关系的左右对象类所成的有符号差上，分别给出保持 $A,C,q$ 指数的反号对合。因子 $1/(1-M)$ 表示可取任意重数的权重为 $M$ 的部件，因子 $1-M$ 表示可选的权重为 $-M$ 的标记。\n$$\n\\begin{aligned}\nF(Aq,Cq)-F(A,C)\n &= \\frac{(A-C)z}{(1-C)(1-Cq)}F(Aq,Cq^2),\\\\\nF(Aq,Cq)-F(A,C)\n &=\\frac{Az}{1-C}F(Aq,Cq)-\\frac{C(1-Aq)z}{(1-C)(1-Cq)}F(Aq^2,Cq^2),\\\\\nF(A,Cq)-F(A,C)\n &=-\\frac{C(1-A)z}{(1-C)(1-Cq)}F(Aq,Cq^2).\n\\end{aligned}\n$$\n证明两个连分式的系数都等于 $F(aq,cq)/F(a,c)$ 的对应系数。对每个 $n\\ge0$，目标检查任意深度至少为 $n$、末尾取 $1$ 的截断在 $n$ 次项上的值。反号对合验证独立参数下的组合构造。",
+          "title": "Kim–Stanton 问题 8.5：q-Lommel 连分式等式的组合证明",
+          "value": "该构造用共同的带符号对象解释两类尾部的比值，从而说明两种带权路径展开为何在每个次数上相同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jang Soo Kim",
+          "Dennis Stanton"
+        ],
+        "locator": "arXiv:2105.10096v3, Problem 8.5 (p. 23), Theorem 5.12 (p. 14). Sém. Lothar. Combin. 87B.8 (2023), Problem 8.5 (p. 24), Theorem 5.12 (p. 15).",
+        "path": "README.md",
+        "prior_credit": "Kim and Stanton establish the fraction identity from Heine’s and q-Nörlund’s expansions. Zixuan He gives a full signed combinatorial proof in Theorem 1 and §§2–6 of his 2026 preprint. Bousquet–Mélou and Viennot had previously obtained the parallelogram-polyomino generating function in the q-Bessel specialization.",
+        "revision": "e0fb4e10a3e3038d0f4b58b588645f1b18145005",
+        "sha256": "fb4023eddd92cd6ddf1d08da70827cbd10601d0f3f3cb41c03448ab99fe9e63d"
+      },
+      "state": "preparing",
+      "target_digest": "31b8bdac7acc68d3e10f99ed220a97a381818c92838b2673eb8c40b8a6b0e158"
+    }
+  }
 }
